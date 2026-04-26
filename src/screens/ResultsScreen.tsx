@@ -19,6 +19,7 @@ import {
   BG_STAGE,
   NAV_DURATION,
   SWIPE_THRESHOLD,
+  SWIPE_VELOCITY,
 } from '../constants/tokens';
 import { RESULTS } from '../data';
 import { CARD_GAP, CARD_STRIDE, CARD_W } from '../components/ResultCard';
@@ -87,13 +88,16 @@ export default function ResultsScreen() {
       dragY.value = withTiming(0, NAV_TIMING);
       carouselDrag.value = withTiming(0, NAV_TIMING);
       axisLock.value = null;
-
+      const dx = e.translationX;
+      const dy = e.translationY;
+      const vx = e.velocityX;
+      const vy = e.velocityY;
       if (ax === 'y') {
-        if (e.translationY < -SWIPE_THRESHOLD) runOnJS(navigateUp)();
-        else if (e.translationY > SWIPE_THRESHOLD) runOnJS(navigateDown)();
+        if (dy < -SWIPE_THRESHOLD || (dy < 0 && vy < -SWIPE_VELOCITY)) runOnJS(navigateUp)();
+        else if (dy > SWIPE_THRESHOLD || (dy > 0 && vy > SWIPE_VELOCITY)) runOnJS(navigateDown)();
       } else if (ax === 'x') {
-        if (e.translationX < -SWIPE_THRESHOLD) runOnJS(navigateLeftWrapped)();
-        else if (e.translationX > SWIPE_THRESHOLD) runOnJS(navigateRightWrapped)();
+        if (dx < -SWIPE_THRESHOLD || (dx < 0 && vx < -SWIPE_VELOCITY)) runOnJS(navigateLeftWrapped)();
+        else if (dx > SWIPE_THRESHOLD || (dx > 0 && vx > SWIPE_VELOCITY)) runOnJS(navigateRightWrapped)();
       }
     });
 

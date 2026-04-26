@@ -69,10 +69,17 @@ export default function GestureNavigatorV2() {
   // ── Navigation ────────────────────────────────────────────
   const navigateUp = useCallback(() => {
     if (showSessions) return;
-    if (layer === 0 && query.trim()) {
-      // Handled by handleSubmit — but if called from a swipe without text, no-op
+    if (layer === 0) {
+      if (tabs.length > 0) {
+        // Tabs already open — go straight to the Page layer
+        setLayer(1);
+        layerSV.value = withTiming(1, TIMING);
+      } else if (query.trim()) {
+        handleSubmit();
+      }
+      // No tabs + no query: no-op (nothing to show)
     }
-  }, [layer, showSessions, query]);
+  }, [layer, showSessions, tabs.length, query]);
 
   const navigateDown = useCallback(() => {
     if (showSessions) return;

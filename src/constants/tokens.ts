@@ -24,7 +24,8 @@ export const R_XL = 22;
 export const R_PILL = 999;
 
 // Gesture
-export const SWIPE_THRESHOLD = 70;
+export const SWIPE_THRESHOLD = 50;
+export const SWIPE_VELOCITY = 500; // px/s — fast flick commits regardless of distance
 export const RUBBER_LIMIT = 200;
 export const AXIS_LOCK_PX = 6;
 

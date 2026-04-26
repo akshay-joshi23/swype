@@ -20,6 +20,7 @@ import {
   BG_STAGE,
   NAV_DURATION,
   SWIPE_THRESHOLD,
+  SWIPE_VELOCITY,
 } from '../constants/tokens';
 import type { Tab } from '../navigator/NavigatorContextV2';
 
@@ -129,10 +130,15 @@ export default function PageScreen() {
       dragY.value = withTiming(0, NAV_TIMING);
       tabDragX.value = withTiming(0, NAV_TIMING);
       axisLock.value = null;
-      if (ax === 'y' && e.translationY > SWIPE_THRESHOLD) runOnJS(navigateDown)();
-      else if (ax === 'x') {
-        if (e.translationX < -SWIPE_THRESHOLD) runOnJS(navigateLeft)();
-        else if (e.translationX > SWIPE_THRESHOLD) runOnJS(navigateRight)();
+      const dx = e.translationX;
+      const dy = e.translationY;
+      const vx = e.velocityX;
+      const vy = e.velocityY;
+      if (ax === 'y') {
+        if (dy > SWIPE_THRESHOLD || (dy > 0 && vy > SWIPE_VELOCITY)) runOnJS(navigateDown)();
+      } else if (ax === 'x') {
+        if (dx < -SWIPE_THRESHOLD || (dx < 0 && vx < -SWIPE_VELOCITY)) runOnJS(navigateLeft)();
+        else if (dx > SWIPE_THRESHOLD || (dx > 0 && vx > SWIPE_VELOCITY)) runOnJS(navigateRight)();
       }
     });
 

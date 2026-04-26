@@ -18,6 +18,7 @@ import {
   AXIS_LOCK_PX,
   BG_STAGE,
   SWIPE_THRESHOLD,
+  SWIPE_VELOCITY,
   NAV_DURATION,
 } from '../constants/tokens';
 import { CONTEXTS } from '../data';
@@ -67,12 +68,16 @@ export default function HomeScreen() {
       dragX.value = withTiming(0, NAV_TIMING);
       dragY.value = withTiming(0, NAV_TIMING);
       axisLock.value = null;
+      const dx = e.translationX;
+      const dy = e.translationY;
+      const vx = e.velocityX;
+      const vy = e.velocityY;
       if (ax === 'y') {
-        if (e.translationY < -SWIPE_THRESHOLD) runOnJS(navigateUp)();
-        else if (e.translationY > SWIPE_THRESHOLD) runOnJS(navigateDown)();
+        if (dy < -SWIPE_THRESHOLD || (dy < 0 && vy < -SWIPE_VELOCITY)) runOnJS(navigateUp)();
+        else if (dy > SWIPE_THRESHOLD || (dy > 0 && vy > SWIPE_VELOCITY)) runOnJS(navigateDown)();
       } else if (ax === 'x') {
-        if (e.translationX > SWIPE_THRESHOLD) runOnJS(navigateRight)();
-        else if (e.translationX < -SWIPE_THRESHOLD) runOnJS(navigateLeft)();
+        if (dx > SWIPE_THRESHOLD || (dx > 0 && vx > SWIPE_VELOCITY)) runOnJS(navigateRight)();
+        else if (dx < -SWIPE_THRESHOLD || (dx < 0 && vx < -SWIPE_VELOCITY)) runOnJS(navigateLeft)();
       }
     });
 

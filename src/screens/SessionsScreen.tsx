@@ -17,6 +17,7 @@ import {
   BG_STAGE,
   NAV_DURATION,
   SWIPE_THRESHOLD,
+  SWIPE_VELOCITY,
 } from '../constants/tokens';
 import { SESSIONS } from '../data';
 import type { SessionData } from '../types';
@@ -61,7 +62,9 @@ export default function SessionsScreen() {
       'worklet';
       dragX.value = withTiming(0, NAV_TIMING);
       axisLock.value = null;
-      if (e.translationX < -SWIPE_THRESHOLD) runOnJS(navigateLeft)();
+      const dx = e.translationX;
+      const vx = e.velocityX;
+      if (dx < -SWIPE_THRESHOLD || (dx < 0 && vx < -SWIPE_VELOCITY)) runOnJS(navigateLeft)();
     });
 
   const filtered = filterSessions(SESSIONS, filter);

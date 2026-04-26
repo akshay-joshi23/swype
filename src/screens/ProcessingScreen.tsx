@@ -20,6 +20,7 @@ import {
   BG_STAGE,
   NAV_DURATION,
   SWIPE_THRESHOLD,
+  SWIPE_VELOCITY,
 } from '../constants/tokens';
 
 import Icon from '../components/Icon';
@@ -83,7 +84,9 @@ export default function ProcessingScreen() {
       dragX.value = withTiming(0, NAV_TIMING);
       dragY.value = withTiming(0, NAV_TIMING);
       axisLock.value = null;
-      if (e.translationY > SWIPE_THRESHOLD) runOnJS(navigateDown)();
+      const dy = e.translationY;
+      const vy = e.velocityY;
+      if (dy > SWIPE_THRESHOLD || (dy > 0 && vy > SWIPE_VELOCITY)) runOnJS(navigateDown)();
     });
 
   const sourcesRead = Math.floor(progress * 0.47);

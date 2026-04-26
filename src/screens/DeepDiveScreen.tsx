@@ -17,6 +17,7 @@ import {
   POSITIVE,
   SURFACE_0,
   SWIPE_THRESHOLD,
+  SWIPE_VELOCITY,
   WARM,
 } from '../constants/tokens';
 import { DEEP } from '../data';
@@ -71,7 +72,9 @@ export default function DeepDiveScreen() {
     .onEnd((e) => {
       'worklet';
       axisLock.value = null;
-      if (e.translationX > SWIPE_THRESHOLD) runOnJS(navigateRight)();
+      const dx = e.translationX;
+      const vx = e.velocityX;
+      if (dx > SWIPE_THRESHOLD || (dx > 0 && vx > SWIPE_VELOCITY)) runOnJS(navigateRight)();
     });
 
   return (
